@@ -89,8 +89,8 @@ To run this project on your own machine:
 
 ## Author
 
-**Your Name**
-Computer Science Student & Aspiring Web Developer
+**Alpha Luko Akwe**
+Computer Science Student & Web Developer
 
 - GitHub: [@LukoAA](https://github.com/LukoAA)
-- Email: your-email@example.com
+- Email: alpha3nity@gmail.com
