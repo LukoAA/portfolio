@@ -19,9 +19,13 @@ Route::get('/contact', function () {
 });
 
 Route::post('/contact', function (Request $request) {
-    $name = $request->input('name');
-    $email = $request->input('email');
-    $message = $request->input('message');
+    $validated = $request->validate([
+        'name' => 'required|min:2',
+        'email' => 'required|email',
+        'message' => 'required|min:10',
+    ]);
+
+    $name = $validated['name'];
 
     // For now, we just confirm receipt. Later this could email or save to a database.
     return back()->with('success', 'Thanks, ' . $name . '! Your message has been received.');
