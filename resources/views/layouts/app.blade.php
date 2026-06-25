@@ -5,29 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'My Portfolio')</title>
 
-    <style>
-        * { margin: 0; box-sizing: border-box; }
-        body { font-family: system-ui, sans-serif; line-height: 1.6; color: #1a1a1a; }
-        nav { display: flex; gap: 1.5rem; padding: 1rem 2rem; background: #1a1a1a; }
-        nav a { color: #fff; text-decoration: none; }
-        nav a:hover { text-decoration: underline; }
-        main { max-width: 800px; margin: 0 auto; padding: 3rem 2rem; }
-        footer { text-align: center; padding: 2rem; color: #777; }
-    </style>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-    <nav>
-        <a href="/">Home</a>
-        <a href="/about">About</a>
-        <a href="/projects">Projects</a>
-        <a href="/contact">Contact</a>
+<body class="bg-gray-50 text-gray-900">
+    <nav class="flex gap-6 px-8 py-4 bg-gray-900">
+        <a href="/" class="text-white hover:underline">Home</a>
+        <a href="/about" class="text-white hover:underline">About</a>
+        <a href="/projects" class="text-white hover:underline">Projects</a>
+        <a href="/contact" class="text-white hover:underline">Contact</a>
     </nav>
 
-    <main>
+    <main class="max-w-3xl mx-auto px-8 py-12 leading-relaxed">
         @yield('content')
     </main>
 
-    <footer>
+    <footer class="text-center py-8 text-gray-500">
         <p>&copy; {{ date('Y') }} Your Name</p>
     </footer>
 </body>

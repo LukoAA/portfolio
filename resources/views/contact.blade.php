@@ -3,35 +3,49 @@
 @section('title', 'Contact')
 
 @section('content')
-@if ($errors->any())
-        <div style="color: red;">
-            <ul>
+    <h1 class="text-3xl font-bold text-gray-900">Get In Touch</h1>
+    <p class="mt-2 text-gray-600">Have a question or want to work together? Send me a message.</p>
+
+    @if (session('success'))
+        <div class="mt-6 rounded-lg bg-green-50 border border-green-200 p-4 text-green-800">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div class="mt-6 rounded-lg bg-red-50 border border-red-200 p-4 text-red-800">
+            <ul class="list-disc list-inside">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
         </div>
     @endif
-    <h1>Get In Touch</h1>
-    <p>Have a question or want to work together? Send me a message.</p>
 
-    <form action="/contact" method="POST">
+    <form action="/contact" method="POST" class="mt-8 space-y-6">
         @csrf
 
-        <p>
-            <label for="name">Name</label><br>
-            <input type="text" id="name" name="name" value="{{ old('name') }}">
-        </p>
+        <div>
+            <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+            <input type="text" id="name" name="name" value="{{ old('name') }}"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-gray-900 focus:outline-none">
+        </div>
 
-        <p>
-            <label for="email">Email</label><br>
-            <input type="email" id="email" name="email" value="{{ old('email') }}">
-        </p>
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email') }}"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-gray-900 focus:outline-none">
+        </div>
 
-        <p>
-            <label for="message">Message</label><br>
-            <textarea id="message" name="message" rows="5">{{ old('message') }}</textarea>
-        </p>
-        <button type="submit">Send Message</button>
+        <div>
+            <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+            <textarea id="message" name="message" rows="5"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-gray-900 focus:outline-none">{{ old('message') }}</textarea>
+        </div>
+
+        <button type="submit"
+            class="rounded-lg bg-gray-900 px-6 py-3 text-white font-medium hover:bg-gray-700">
+            Send Message
+        </button>
     </form>
 @endsection
